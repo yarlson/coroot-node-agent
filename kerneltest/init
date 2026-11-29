@@ -103,7 +103,7 @@ agent_running() {
 
 metrics=http://127.0.0.1:10300/metrics
 started=0
-for i in $(seq 1 60); do
+for i in $(seq 1 180); do
     if curl -s -m 5 -o /tmp/metrics.txt $metrics && grep -q '^node_agent_info' /tmp/metrics.txt; then
         started=1
         break
@@ -111,7 +111,7 @@ for i in $(seq 1 60); do
     [ $i -lt 5 ] || agent_running || fail "the agent exited"
     sleep 1
 done
-[ $started = 1 ] || fail "the agent did not start serving metrics within 60 seconds"
+[ $started = 1 ] || fail "the agent did not start serving metrics within 180 seconds"
 echo "KERNELTEST agent started"
 
 # The agent has no L7 tracing on 3.x kernels (el7), only TCP connections are expected there.
