@@ -76,6 +76,7 @@ int name(struct pt_regs *ctx)
 #include "tcp/state.c"
 #include "tcp/retransmit.c"
 #if __KERNEL_FROM >= 416
+#include "l7/tls_prefix.c"
 #include "l7/l7.c"
 #include "l7/gotls.c"
 #include "l7/openssl.c"
